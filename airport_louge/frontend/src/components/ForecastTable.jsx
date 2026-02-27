@@ -1,4 +1,5 @@
 import React from 'react';
+import { Flame } from 'lucide-react';
 
 function ForecastTable({ data, peakTimestamp }) {
   if (!data || data.length === 0) {
@@ -7,7 +8,7 @@ function ForecastTable({ data, peakTimestamp }) {
 
   return (
     <div className="table-container">
-      <h3 className="chart-title">6-Hour Forecast (Table)</h3>
+      <h3 className="chart-title">Timeline Breakdown</h3>
       <div className="table-scroll">
         <table className="data-table">
           <thead>
@@ -26,7 +27,10 @@ function ForecastTable({ data, peakTimestamp }) {
                   key={entry.timestamp}
                   className={isPeak ? 'row-peak' : ''}
                 >
-                  <td>{ts.toLocaleString()}</td>
+                  <td style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    {ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {isPeak && <Flame size={16} color="#f59e0b" style={{ filter: 'drop-shadow(0 0 5px rgba(245,158,11,0.5))' }} />}
+                  </td>
                   <td>{entry.predicted_guests}</td>
                 </tr>
               );
@@ -39,4 +43,3 @@ function ForecastTable({ data, peakTimestamp }) {
 }
 
 export default ForecastTable;
-

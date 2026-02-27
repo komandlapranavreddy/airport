@@ -39,8 +39,7 @@ function App() {
     const guestsArray = forecast.map(f => f.predicted_guests);
     const currentHourForecast = guestsArray[0];
     const maxForecastedCrowd = Math.max(...guestsArray);
-    const avg =
-      guestsArray.reduce((sum, v) => sum + v, 0) / guestsArray.length;
+    const avg = guestsArray.reduce((sum, v) => sum + v, 0) / guestsArray.length;
 
     const peakIndex = guestsArray.indexOf(maxForecastedCrowd);
     const peakTimestamp = forecast[peakIndex]?.timestamp ?? null;
@@ -75,17 +74,12 @@ function App() {
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute(
-        'download',
-        'airport-lounge-staffing-report.pdf'
-      );
+      link.setAttribute('download', 'airport-lounge-staffing-report.pdf');
       document.body.appendChild(link);
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      // Simple alert keeps UX clear without additional state.
-      // eslint-disable-next-line no-alert
       alert('Failed to download report.');
     }
   };
@@ -94,21 +88,17 @@ function App() {
     <div className="app-root">
       <header className="app-header">
         <div>
-          <h1>Airport Lounge Crowd Dashboard</h1>
-          <p className="subtitle">
-            6-hour forecast, staffing recommendations and PDF reporting.
-          </p>
+          <h1>Lounge Intelligence</h1>
+          <p className="subtitle">Real-time demand forecasting & intelligent staffing.</p>
         </div>
       </header>
 
       <main className="app-main">
         <section className="panel">
           <div className="panel-header">
-            <h2>Forecast Overview</h2>
-            {loadingForecast && (
-              <span className="badge badge-pill">Loading…</span>
-            )}
+            <h2>Live Predictor</h2>
           </div>
+          
           {forecastError && (
             <div className="error-banner">{forecastError}</div>
           )}
@@ -140,7 +130,7 @@ function App() {
 
         <section className="panel">
           <div className="panel-header">
-            <h2>Staffing Plan</h2>
+            <h2>Staffing Optimizer</h2>
           </div>
 
           <StaffingControls
@@ -159,34 +149,25 @@ function App() {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>Time</th>
-                    <th>Predicted Guests</th>
-                    <th>Recommended Staff (Rule-Based)</th>
-                    <th>Recommended Staff (IP Style)</th>
+                    <th>Timestamp</th>
+                    <th>Expected Load</th>
+                    <th>Baseline Staff (Rule)</th>
+                    <th>Optimized Staff (IP)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {staffingResult.forecast.map((entry, idx) => {
                     const ts = new Date(entry.timestamp);
-                    const ruleStaff =
-                      staffingResult.ruleBasedPlan[idx].recommended_staff;
-                    const ipStaff =
-                      staffingResult.integerProgrammingPlan[idx]
-                        .recommended_staff;
-
-                    const isPeak =
-                      entry.timestamp ===
-                      staffingResult.summary.maxForecastedTimestamp;
+                    const ruleStaff = staffingResult.ruleBasedPlan[idx].recommended_staff;
+                    const ipStaff = staffingResult.integerProgrammingPlan[idx].recommended_staff;
+                    const isPeak = entry.timestamp === staffingResult.summary.maxForecastedTimestamp;
 
                     return (
-                      <tr
-                        key={entry.timestamp}
-                        className={isPeak ? 'row-peak' : ''}
-                      >
-                        <td>{ts.toLocaleString()}</td>
+                      <tr key={entry.timestamp} className={isPeak ? 'row-peak' : ''}>
+                        <td>{ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
                         <td>{entry.predicted_guests}</td>
                         <td>{ruleStaff}</td>
-                        <td>{ipStaff}</td>
+                        <td style={{ color: '#10b981', fontWeight: '600' }}>{ipStaff}</td>
                       </tr>
                     );
                   })}
@@ -201,4 +182,3 @@ function App() {
 }
 
 export default App;
-

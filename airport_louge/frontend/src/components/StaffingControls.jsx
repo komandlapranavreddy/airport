@@ -1,4 +1,5 @@
 import React from 'react';
+import { Sparkles, Download, Loader2 } from 'lucide-react';
 
 function StaffingControls({
   onGenerate,
@@ -14,8 +15,17 @@ function StaffingControls({
         onClick={onGenerate}
         disabled={loadingGenerate}
       >
-        {loadingGenerate ? 'Generating plan…' : 'Generate Staffing Plan'}
+        {loadingGenerate ? (
+          <>
+            <Loader2 size={16} className="animate-spin" /> Generating...
+          </>
+        ) : (
+          <>
+            <Sparkles size={16} /> Generate Staffing Plan
+          </>
+        )}
       </button>
+      
       <button
         type="button"
         className="btn btn-secondary"
@@ -27,11 +37,10 @@ function StaffingControls({
             : 'Generate a staffing plan first'
         }
       >
-        Download PDF Report
+        <Download size={16} /> Download PDF Report
       </button>
     </div>
   );
 }
 
 export default StaffingControls;
-

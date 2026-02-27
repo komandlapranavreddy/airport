@@ -1,4 +1,5 @@
 import React from 'react';
+import { Users, Zap, Activity, Clock } from 'lucide-react';
 
 function formatNumber(value) {
   if (value == null) return 'N/A';
@@ -16,30 +17,34 @@ function StatsCards({ currentHour, maxCrowd, avgCrowd, peakTimestamp }) {
   return (
     <div className="stats-grid">
       <div className="stat-card">
-        <h3>Current Hour Forecast</h3>
+        <h3><Users size={18} color="#3b82f6" /> Current Hour</h3>
         <p className="stat-value">{formatNumber(currentHour)}</p>
-        <p className="stat-caption">Expected guests in the upcoming hour.</p>
+        <p className="stat-caption">Expected guests right now.</p>
       </div>
+      
       <div className="stat-card">
-        <h3>Maximum Forecasted Crowd</h3>
+        <h3><Zap size={18} color="#f59e0b" /> Max Crowd</h3>
         <p className="stat-value text-danger">
-          {formatNumber(maxCrowd)} guests
+          {formatNumber(maxCrowd)} <span style={{ fontSize: '1.2rem', fontWeight: '400', color: '#94a3b8' }}>guests</span>
         </p>
-        <p className="stat-caption">Predicted peak load across 6 hours.</p>
+        <p className="stat-caption">Predicted peak load.</p>
       </div>
+      
       <div className="stat-card">
-        <h3>Average Next 6 Hours</h3>
-        <p className="stat-value">{formatNumber(avgCrowd)} guests</p>
-        <p className="stat-caption">Smoothed demand over the horizon.</p>
+        <h3><Activity size={18} color="#10b981" /> 6-Hr Average</h3>
+        <p className="stat-value">
+          {formatNumber(avgCrowd)} <span style={{ fontSize: '1.2rem', fontWeight: '400', color: '#94a3b8' }}>guests</span>
+        </p>
+        <p className="stat-caption">Smoothed demand horizon.</p>
       </div>
+      
       <div className="stat-card">
-        <h3>Peak Hour</h3>
+        <h3><Clock size={18} color="#a855f7" /> Peak Time</h3>
         <p className="stat-value">{peakTimeLabel}</p>
-        <p className="stat-caption">Local time for the max forecast.</p>
+        <p className="stat-caption">Local time for max forecast.</p>
       </div>
     </div>
   );
 }
 
 export default StatsCards;
-
